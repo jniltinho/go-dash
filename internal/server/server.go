@@ -68,6 +68,9 @@ func New(deps Deps) *Server {
 	e := echo.NewWithConfig(echo.Config{
 		Logger:      deps.Logger,
 		IPExtractor: ipExtractor,
+		// Keep unknown API paths a 404 for everyone: group 404 routes would
+		// run group middleware first (e.g. 401 under /api/admin).
+		NoGroupAutoRegister404Routes: true,
 	})
 	base := config.NormalizeBasePath(deps.Config.BasePath)
 	s := &Server{
@@ -179,6 +182,8 @@ func (s *Server) Run(ctx context.Context) error {
 		},
 		BeforeServeFunc: func(srv *http.Server) error {
 			srv.ReadHeaderTimeout = 10 * time.Second
+			// Echo >= v5.1 no longer sets a write timeout; keep the former 30s bound.
+			srv.WriteTimeout = 30 * time.Second
 			srv.IdleTimeout = 120 * time.Second
 			return nil
 		},

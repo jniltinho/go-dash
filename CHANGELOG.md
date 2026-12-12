@@ -8,6 +8,21 @@ All notable changes to this project are documented here. The format follows
 
 —
 
+## [0.2.1] — 2026-12-12
+
+**Dependency and toolchain upgrade: Echo v5.5.0 and Go 1.27.**
+
+### Changed
+
+- Echo upgraded from v5.0.4 to v5.5.0, bringing its security and middleware fixes (Gzip `Accept-Encoding`
+  quality values, response flush/commit, zoned IPv6 client addresses).
+- Built with Go 1.27 (`go.mod`, Docker build stage); building from source needs Go 1.27+.
+
+### Fixed
+
+- Unknown paths under `/api/admin/` answer 404 for anonymous clients (not 401), and responses keep a 30-second
+  write timeout, preserving the previous behaviour on the new Echo version.
+
 ## [0.2.0] — 2026-10-29
 
 **A slimmer, quieter interface and a one-command Docker quick start.**

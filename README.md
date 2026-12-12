@@ -47,7 +47,7 @@ DASHBOARD_ADMIN_PASSWORD='change-me' docker compose up -d
 From a clone, `cp .env.example .env` (set `DASHBOARD_ADMIN_PASSWORD`) and
 `make docker-up` builds the image locally.
 
-Without Docker (Go 1.26+, Node.js 24+):
+Without Docker (Go 1.27+, Node.js 24+):
 
 ```bash
 make build                                   # bin/go-dash (frontend embedded)

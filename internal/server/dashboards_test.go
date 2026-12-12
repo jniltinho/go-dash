@@ -387,3 +387,14 @@ func TestDashboardRouting(t *testing.T) {
 		}
 	}
 }
+
+// Unknown API paths are 404 for anonymous clients, even under an
+// authenticated group, so they never reach session middleware.
+func TestUnknownAPIRoutesAreNotFound(t *testing.T) {
+	env := newTestEnv(t, true)
+	for _, path := range []string{"/api/nope", "/api/admin/nope", "/api/admin/dashboards/1/nope", "/api/dash/x/nope"} {
+		if rec := env.doCookies(http.MethodGet, path, ""); rec.Code != http.StatusNotFound {
+			t.Errorf("GET %s = %d, want 404", path, rec.Code)
+		}
+	}
+}

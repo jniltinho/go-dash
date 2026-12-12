@@ -219,7 +219,7 @@ flowchart LR
     subgraph S1["Stage 1 · node:24"]
         A1["npm ci"] --> A2["vp check<br/>vue-tsc<br/>vp test"] --> A3["vp build → web/dist"]
     end
-    subgraph S2["Stage 2 · golang:1.26-alpine"]
+    subgraph S2["Stage 2 · golang:1.27-alpine"]
         B1["go vet · go test"] --> B2["CGO_ENABLED=0 go build<br/>(embeds web/dist)"]
     end
     subgraph S3["Stage 3 · alpine:3.22"]

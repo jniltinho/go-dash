@@ -3,4 +3,4 @@
 // node_modules (some npm packages ship .go files). There is no Go code here.
 module dashboard/frontend
 
-go 1.26.0
+go 1.27.0

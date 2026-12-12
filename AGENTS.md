@@ -46,7 +46,7 @@ frontend embedded and a local **SQLite** database.
 
 | Area | Choice |
 | --- | --- |
-| Go | 1.26, module `github.com/jniltinho/go-dash` |
+| Go | 1.27, module `github.com/jniltinho/go-dash` |
 | CLI / config | `spf13/cobra`, `spf13/viper` — **TOML** file + `DASHBOARD_*` env |
 | HTTP | **Echo v5** (`*echo.Context`, `log/slog`, `echo.StartConfig`) |
 | Database | SQLite via `modernc.org/sqlite` + `database/sql` (no ORM) |

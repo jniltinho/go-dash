@@ -16,7 +16,7 @@ RUN npx vp check \
 # ---------------------------------------------------------------------------
 # Stage 2: Go binary with the frontend embedded
 # ---------------------------------------------------------------------------
-FROM golang:1.26-alpine AS backend
+FROM golang:1.27-alpine AS backend
 ARG VERSION=dev
 ARG GIT_COMMIT=unknown
 WORKDIR /src
